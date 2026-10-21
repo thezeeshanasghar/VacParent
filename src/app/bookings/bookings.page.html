@@ -72,7 +72,7 @@
           </span>
           <span class="badge" [ngClass]="statusBadgeClass(b.Status)">{{ b.Status }}</span>
         </div>
-        <div class="booking-date">{{ b.CreatedAt | date:'dd MMM yyyy' }}</div>
+        <div class="booking-date">{{ b.CreatedAt | instant:'dd MMM yyyy' }}</div>
       </div>
 
       <div class="booking-body">

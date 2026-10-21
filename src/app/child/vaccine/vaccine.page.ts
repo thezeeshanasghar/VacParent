@@ -19,7 +19,7 @@ import { Platform } from '@ionic/angular';
 import { AuthSession } from 'src/app/services/auth-session';
 
 
-const now = new Date();
+import { today as todayDay, parseDay, toLegacyDay } from 'src/app/shared/time';
 @Component({
   selector: "app-vaccine",
   templateUrl: "./vaccine.page.html",
@@ -50,19 +50,19 @@ export class VaccinePage {
   childInitials = '';
 
   // ── Calendar sheet (3c) state ─────────────────────────────────────────────
-  calCursor: moment.Moment = moment();
+  calCursor: moment.Moment = moment(todayDay(), 'YYYY-MM-DD');
   calWeeks: any[][] = [];
   weekdayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
   // Date-picker overlay state
   datePickerOpen = false;
   datePickerTitle = 'Select Date';
-  pickedDate: string = new Date().toISOString().split('T')[0];
-  datePickerMin: string = new Date().toISOString().split('T')[0];
+  pickedDate: string = todayDay();
+  datePickerMin: string = todayDay();
   private _datePickerCallback: ((date: string) => void) | null = null;
 
   Pneum2Date: any;
-  today = Date.now();
+  today = moment(todayDay(), 'YYYY-MM-DD').valueOf();
   next = false;
   Child: any;
   age: any;
@@ -107,8 +107,8 @@ export class VaccinePage {
       Phone: new FormControl(''),
       Address: new FormControl(''),
       Location: new FormControl(''),
-      BookingDate: moment(Date.now()).format("DD-MM-YYYY"),
-      PreferredDate: new FormControl(moment(Date.now()).format("YYYY-MM-DD")),
+      BookingDate: toLegacyDay(todayDay()),
+      PreferredDate: new FormControl(todayDay()),
       City: [null],
       Comments: new FormControl(''),
       Status: 'Booked'
@@ -121,18 +121,18 @@ export class VaccinePage {
   }
 
   calculateAge(birthday: string) {
-    const today = new Date();
-    const birthDate = new Date(birthday);
-    let years = today.getFullYear() - birthDate.getFullYear();
-    let months = today.getMonth() - birthDate.getMonth();
-    let days = today.getDate() - birthDate.getDate();
+    const t = todayDay();
+    const b = parseDay(birthday);
+    let years = +t.substring(0, 4) - +b.substring(0, 4);
+    let months = +t.substring(5, 7) - +b.substring(5, 7);
+    let days = +t.substring(8, 10) - +b.substring(8, 10);
     if (months < 0 || (months === 0 && days < 0)) {
       years--;
       months += 12;
     }
     if (days < 0) {
       months--;
-      const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      const lastMonth = new Date(Date.UTC(+t.substring(0, 4), +t.substring(5, 7) - 1, 0)).getUTCDate(); // time-ok
       days += lastMonth;
     }
     return `${years} Years ${months} Months`;
@@ -168,7 +168,7 @@ export class VaccinePage {
             this.due = 0;
             this.missed = 0;
             this.next = false;
-            this.today = moment().startOf('day').valueOf();
+            this.today = moment(todayDay(), 'YYYY-MM-DD').valueOf();
             this.Child = (this.vaccine[0].Child);
             this.dobFormatted = moment(this.Child.DOB, "DD-MM-YYYY").format("DD MMM YYYY");
             this.childInitials = (this.Child.Name || '')
@@ -455,7 +455,7 @@ export class VaccinePage {
 
   promptReschedule(vacId: any) {
     this.datePickerTitle = 'Reschedule';
-    this.pickedDate = new Date().toISOString().split('T')[0];
+    this.pickedDate = todayDay();
     this._datePickerCallback = (dateStr: string) => {
       const newDate = moment(dateStr, 'YYYY-MM-DD').format('DD-MM-YYYY');
       const payload = { Date: newDate, Id: vacId };
@@ -476,7 +476,7 @@ export class VaccinePage {
 
   promptBulkReschedule(vaccines: any[]) {
     this.datePickerTitle = 'Reschedule All';
-    this.pickedDate = new Date().toISOString().split('T')[0];
+    this.pickedDate = todayDay();
     this._datePickerCallback = (dateStr: string) => {
       const pending = vaccines.filter(v => !v.IsDone && !v.Due2EPI && v.IsSkip != true);
       let allOk = true;
@@ -513,7 +513,7 @@ export class VaccinePage {
   promptPreferredDate() {
     this.datePickerTitle = 'Preferred Date';
     const current = this.fg1.get('PreferredDate').value;
-    this.pickedDate = current ? moment(current, 'YYYY-MM-DD').toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+    this.pickedDate = current ? parseDay(current) : todayDay();
     this._datePickerCallback = (dateStr: string) => {
       this.fg1.get('PreferredDate').setValue(moment(dateStr, 'YYYY-MM-DD').format('YYYY-MM-DD'));
     };
@@ -538,7 +538,7 @@ export class VaccinePage {
 
   // ── Calendar sheet (3c) ────────────────────────────────────────────────────
   private openCalendar() {
-    const picked = this.pickedDate ? moment(this.pickedDate.split('T')[0], 'YYYY-MM-DD') : moment();
+    const picked = this.pickedDate ? moment(this.pickedDate.split('T')[0], 'YYYY-MM-DD') : moment(todayDay(), 'YYYY-MM-DD');
     this.calCursor = picked.clone().startOf('month');
     this.buildCalendar();
     this.datePickerOpen = true;
@@ -606,7 +606,7 @@ export class VaccinePage {
 
   datepick() {
     this.datePicker.show({
-      date: new Date(),
+      date: new Date(), // time-ok
       mode: 'date',
       androidTheme: this.datePicker.ANDROID_THEMES.THEME_HOLO_DARK
     }).then(
@@ -680,14 +680,7 @@ export class VaccinePage {
   }
 
   triggerDownload(scheduleDate: string) {
-    const fmt = (d: string) => {
-      const dt = new Date(d);
-      const y = dt.getFullYear();
-      const m = (dt.getMonth() + 1).toString().padStart(2, '0');
-      const day = dt.getDate().toString().padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    };
-    const sd = fmt(scheduleDate);
+    const sd = parseDay(scheduleDate);
     const url = `${this.API_VACCINE}child/${this.childId}/${sd}/invoice-file`;
 
     if (this.platform.is('desktop') || this.platform.is('mobileweb')) {

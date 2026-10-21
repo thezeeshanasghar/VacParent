@@ -32,7 +32,7 @@
     <div *ngFor="let f of followups; let i = index" class="fu-card">
       <div class="fu-card-header">
         <span class="fu-serial">Visit #{{i + 1}}</span>
-        <span class="fu-date">{{f.CurrentVisitDate | date:'dd MMM yyyy'}}</span>
+        <span class="fu-date">{{f.CurrentVisitDate | day:'dd MMM yyyy'}}</span>
       </div>
 
       <div class="fu-body">
@@ -42,7 +42,7 @@
         </div>
         <div class="fu-row">
           <span class="fu-label">Next Visit</span>
-          <span class="fu-value next-visit">{{f.NextVisitDate | date:'dd MMM yyyy'}}</span>
+          <span class="fu-value next-visit">{{f.NextVisitDate | day:'dd MMM yyyy'}}</span>
         </div>
         <div class="fu-metrics">
           <div class="fu-metric" *ngIf="f.Weight">

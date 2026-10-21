@@ -8,6 +8,7 @@ import { environment } from 'src/environments/environment';
 import { LoginService } from 'src/app/services/login.service';
 import * as moment from 'moment';
 
+import { today as todayDay } from 'src/app/shared/time';
 @Component({
   selector: 'app-child',
   templateUrl: './child.page.html',
@@ -81,7 +82,7 @@ export class ChildPage implements OnInit {
 
   /** Per-child schedule fetch → progress fraction + status line. */
   private loadProgress(c: any) {
-    const today = moment().startOf('day').valueOf(); // calendar day: due today is not overdue
+    const today = moment(todayDay(), 'YYYY-MM-DD').valueOf(); // calendar day: due today is not overdue
     this.scheduleservice.getVaccinationById(c.Id).subscribe(
       (res: any) => {
         if (res && res.IsSuccess && res.ResponseData) {
@@ -142,7 +143,7 @@ export class ChildPage implements OnInit {
   private ageLabel(dob: string): string {
     if (!dob) return '';
     const birth = moment(dob, 'DD-MM-YYYY');
-    const now = moment();
+    const now = moment(todayDay(), 'YYYY-MM-DD');
     const years = now.diff(birth, 'years');
     birth.add(years, 'years');
     const months = now.diff(birth, 'months');

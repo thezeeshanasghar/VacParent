@@ -9,6 +9,7 @@ import { ScheduleService } from 'src/app/services/schedule.service';
 import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
 
+import { today as todayDay, formatInstant, nowInstant } from 'src/app/shared/time';
 interface ChildCard {
   Id: any;
   Name: string;
@@ -61,7 +62,7 @@ export class FolderPage implements OnInit, OnDestroy {
       this.router.navigate(['login']);
     }
     // time-of-day greeting
-    const h = moment().hour();
+    const h = parseInt(formatInstant(nowInstant(), 'H'), 10);
     this.greeting = h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,';
   }
 
@@ -136,7 +137,7 @@ export class FolderPage implements OnInit, OnDestroy {
 
   /** Fetch schedules to compute progress + the nearest pending dose across all children. */
   private buildUpNext(kids: any[]) {
-    const today = moment().startOf('day').valueOf(); // calendar day: due today is not overdue
+    const today = moment(todayDay(), 'YYYY-MM-DD').valueOf(); // calendar day: due today is not overdue
     let bestGroup: { childName: string; childId: any; date: number; vaccines: any[] } | null = null;
     let remaining = kids.length;
 
@@ -226,7 +227,7 @@ export class FolderPage implements OnInit, OnDestroy {
   private ageLabel(dob: string): string {
     if (!dob) return '';
     const birth = moment(dob, 'DD-MM-YYYY');
-    const now = moment();
+    const now = moment(todayDay(), 'YYYY-MM-DD');
     const years = now.diff(birth, 'years');
     birth.add(years, 'years');
     const months = now.diff(birth, 'months');

@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 import * as moment from "moment";
 import { DatePicker } from '@ionic-native/date-picker/ngx';
 
+import { today as todayDay } from 'src/app/shared/time';
 @Component({
   selector: 'app-login',
   templateUrl: './forgotpassword.page.html',
@@ -22,7 +23,7 @@ export class ForgotPasswordPage implements OnInit {
   obj: any;
   forgot = false;
   MobileNumber: any;
-  birthday1 = moment(Date.now()).format("YYYY-MM-DD");
+  birthday1 = todayDay();
   dobSelected = false;
   formattedDisplayDate = '';
   Email: string;
@@ -31,7 +32,7 @@ export class ForgotPasswordPage implements OnInit {
   email: string;
 
   isLoading: boolean = false;
-  todayStr = new Date().toISOString().split('T')[0];
+  todayStr = todayDay();
 
 
   constructor(
@@ -335,7 +336,7 @@ export class ForgotPasswordPage implements OnInit {
 
   datepick() {
     this.datePicker.show({
-      date: new Date(),
+      date: new Date(), // time-ok
       mode: 'date',
       androidTheme: this.datePicker.ANDROID_THEMES.THEME_HOLO_DARK
     }).then(

@@ -65,12 +65,12 @@
           <div class="tl-head">
             <div class="date-block">
               <div class="date-tile" [ngClass]="group._groupStatus">
-                <span class="date-tile-dow">{{ group.date | date:'EEE' }}</span>
-                <span class="date-tile-day">{{ group.date | date:'dd' }}</span>
+                <span class="date-tile-dow">{{ group.date | day:'EEE' }}</span>
+                <span class="date-tile-day">{{ group.date | day:'dd' }}</span>
               </div>
               <div class="date-text">
-                <span class="date-weekday">{{ group.date | date:'EEEE' }}</span>
-                <span class="date-full">{{ group.date | date:'dd MMM yyyy' }}</span>
+                <span class="date-weekday">{{ group.date | day:'EEEE' }}</span>
+                <span class="date-full">{{ group.date | day:'dd MMM yyyy' }}</span>
               </div>
             </div>
             <span class="vp-pill" [ngClass]="group._groupStatus">
@@ -106,7 +106,7 @@
         </div>
         <div class="tl-card">
           <div class="tl-head">
-            <span class="tl-date">{{ group.date | date:'EEE, dd MMM yyyy' }}</span>
+            <span class="tl-date">{{ group.date | day:'EEE, dd MMM yyyy' }}</span>
             <span class="vp-pill done"><ion-icon name="checkmark-circle"></ion-icon> Done</span>
           </div>
           <div class="chip-row">
