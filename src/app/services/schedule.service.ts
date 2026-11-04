@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { BaseService } from "./base.service";
 import { environment } from "src/environments/environment";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpResponse } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { catchError, map } from "rxjs/operators";
 
@@ -28,6 +28,10 @@ export class ScheduleService extends BaseService {
       map(this.extractData),
       catchError(this.handleError)
     );
+  }
+  // The owner-checked PDF (travel certificate or schedule card), fetched with the login header.
+  downloadPdf(childId: any): Observable<HttpResponse<Blob>> {
+    return this.http.get(`${this.API}child/${childId}/Download-PDF`, { responseType: "blob", observe: "response" });
   }
   getVaccinationById(id: string): Observable<any> {
     const url = `${this.API}child/${id}/schedule`;

@@ -403,17 +403,49 @@ export class VaccinePage {
     );
   }
 
+  // Logged-in client: always the owner-checked PDF, never the public *Verify* routes (those are for QR/officer scans).
+  // Travel children get the same certificate the clinic prints; the server decides, the name just mirrors its name.
   printdata() {
     if (this.platform.is('desktop') || this.platform.is('mobileweb')) {
-      const url = `${this.API_VACCINE}child/${this.childId}/ScheduleVerify`;
-      window.open(url);
+      this.downloadInBrowser();
     } else {
       this.download(this.childId);
     }
   }
 
+  private isTravelChild(): boolean {
+    return !!this.Child && String(this.Child.Type || '').toLowerCase() === 'travel';
+  }
+
+  // Mirrors the server's TravelPdfFileName (given-only copy).
+  private pdfFileName(): string {
+    if (!this.isTravelChild()) { return 'ChildSchedule.pdf'; }
+    const name = String(this.Child.Name || 'Child').replace(/ /g, '_');
+    return name + '_Travel_Immunization_Given_' + moment(todayDay(), 'YYYY-MM-DD').format('MMMM-DD-YYYY') + '.pdf';
+  }
+
+  private downloadInBrowser() {
+    this.vaccineService.downloadPdf(this.childId).subscribe(
+      res => {
+        let filename = this.pdfFileName();
+        const disposition = res.headers.get('Content-Disposition');
+        const match = disposition ? /filename\*?=(?:UTF-8'')?"?([^";\n]+)"?/i.exec(disposition) : null;
+        if (match && match[1]) { filename = decodeURIComponent(match[1]); }
+        const url = window.URL.createObjectURL(new Blob([res.body], { type: 'application/pdf' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+      },
+      err => this.toastService.create('Could not download the PDF. Please try again.', 'danger')
+    );
+  }
+
   download(id: any) {
-    this.saveFile(AuthSession.withToken(`${this.API_VACCINE}child/${id}/Download-Schedule-PDF`), 'ChildSchedule.pdf');
+    this.saveFile(AuthSession.withToken(`${this.API_VACCINE}child/${id}/Download-PDF`), this.pdfFileName());
   }
 
   // Phone app: the native VpkDownload bridge saves into Downloads. Old APKs without it open the browser instead.
