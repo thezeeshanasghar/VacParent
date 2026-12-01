@@ -379,7 +379,11 @@ export class VaccinePage {
     }
   }
 
+  // In flight: the POST takes ~2 s and a second tap used to send a duplicate booking.
+  bookingSubmitting = false;
+
   async submitBooking() {
+    if (this.bookingSubmitting) { return; }
     if (this.bookingType === 'home') {
       if (!this.fg1.controls['City'].value) {
         this.toastService.create('Please select a city for home booking.', 'danger');
@@ -390,14 +394,19 @@ export class VaccinePage {
         return;
       }
     }
+    this.bookingSubmitting = true;
     this.bookingService.addBooking(this.fg1.value).subscribe(
       res => {
+        this.bookingSubmitting = false;
         if (res.IsSuccess) {
           this.toastService.create(res.Message);
           this.homeBook = false;
+        } else {
+          this.toastService.create(res.Message || 'Could not send the request. Please try again.', "danger");
         }
       },
       err => {
+        this.bookingSubmitting = false;
         this.toastService.create(err, "danger");
       }
     );

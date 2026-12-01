@@ -220,9 +220,10 @@
 <!-- Booking submit footer (3b) -->
 <ion-footer *ngIf="homeBook">
   <ion-toolbar class="book-footer">
-    <button class="vp-btn-primary vp-btn-block footer-btn" (click)="submitBooking()">
-      <ion-icon name="checkmark-circle-outline"></ion-icon>
-      {{ bookingType === 'home' ? 'Confirm home visit' : 'Confirm clinic visit' }}
+    <button class="vp-btn-primary vp-btn-block footer-btn" (click)="submitBooking()" [disabled]="bookingSubmitting">
+      <ion-spinner *ngIf="bookingSubmitting" name="crescent"></ion-spinner>
+      <ion-icon *ngIf="!bookingSubmitting" name="checkmark-circle-outline"></ion-icon>
+      {{ bookingSubmitting ? 'Sending request…' : (bookingType === 'home' ? 'Confirm home visit' : 'Confirm clinic visit') }}
     </button>
   </ion-toolbar>
 </ion-footer>

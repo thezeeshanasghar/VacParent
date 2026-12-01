@@ -275,6 +275,8 @@ ion-content { --background: var(--bg); }
 
 .book-footer { --background: var(--surface); --border-width: 0; border-top: 1px solid var(--border); padding: 8px 20px calc(8px + env(safe-area-inset-bottom)); }
 .footer-btn { padding: 15px; font-size: 16px; }
+.footer-btn[disabled] { opacity: .65; }
+.footer-btn ion-spinner { width: 18px; height: 18px; color: currentColor; }
 
 /* ── Sheets shared bits ────────────────────────────────────────────────────── */
 .sheet-title { font-size: 21px; font-weight: 900; color: var(--ink); margin: 0 0 4px; letter-spacing: -0.3px; }
