@@ -332,8 +332,8 @@ export class VaccinePage {
   }
 
   get clinicWhatsApp(): string {
-    if (!this.Child || !this.Child.Clinic) { return ''; }
-    return whatsAppUrl(this.Child.Clinic.PhoneNumber, 'Hello, I have a question about ' + this.Child.Name + "'s vaccines.");
+    if (!this.Child) { return ''; }
+    return whatsAppUrl(this.Child.ClinicPhone, 'Hello, I have a question about ' + this.Child.Name + "'s vaccines.");
   }
 
   askClinic() {

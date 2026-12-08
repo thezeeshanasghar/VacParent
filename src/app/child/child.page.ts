@@ -133,8 +133,8 @@ export class ChildPage implements OnInit {
   // The children list carries no clinic; each child's schedule does.
   private setClinicWhatsApp(doses: any[]) {
     const child = doses.length ? doses[0].Child : null;
-    if (this.clinicWhatsApp || !child || !child.Clinic) { return; }
-    this.clinicWhatsApp = whatsAppUrl(child.Clinic.PhoneNumber, 'Hello, I would like to add another child to my account.');
+    if (this.clinicWhatsApp || !child) { return; }
+    this.clinicWhatsApp = whatsAppUrl(child.ClinicPhone, 'Hello, I would like to add another child to my account.');
   }
 
   requestAddChild() {
