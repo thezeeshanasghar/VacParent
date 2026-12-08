@@ -57,11 +57,11 @@
     </div>
 
     <!-- Add child request -->
-    <div class="add-card" *ngIf="childs" (click)="requestAddChild()">
+    <div class="add-card" *ngIf="childs && clinicWhatsApp" (click)="requestAddChild()">
       <div class="add-icon"><ion-icon name="add"></ion-icon></div>
       <div class="add-text">
         <div class="add-title">Add another child</div>
-        <div class="add-sub">Send a request to your clinic</div>
+        <div class="add-sub">WhatsApp the clinic</div>
       </div>
       <ion-icon name="chevron-forward" class="add-chev"></ion-icon>
     </div>

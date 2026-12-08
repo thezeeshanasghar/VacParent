@@ -20,6 +20,7 @@ import { AuthSession } from 'src/app/services/auth-session';
 
 
 import { today as todayDay, parseDay, toLegacyDay } from 'src/app/shared/time';
+import { whatsAppUrl, openExternal } from 'src/app/shared/whatsapp';
 @Component({
   selector: "app-vaccine",
   templateUrl: "./vaccine.page.html",
@@ -328,6 +329,15 @@ export class VaccinePage {
 
   confirmBookingType() {
     this.chooseBookingType(this.bookingTypeChoice);
+  }
+
+  get clinicWhatsApp(): string {
+    if (!this.Child || !this.Child.Clinic) { return ''; }
+    return whatsAppUrl(this.Child.Clinic.PhoneNumber, 'Hello, I have a question about ' + this.Child.Name + "'s vaccines.");
+  }
+
+  askClinic() {
+    openExternal(this.clinicWhatsApp);
   }
 
   /** Clinic display name, best-effort from the child's clinic record. */

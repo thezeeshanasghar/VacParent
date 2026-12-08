@@ -9,6 +9,7 @@ import { LoginService } from 'src/app/services/login.service';
 import * as moment from 'moment';
 
 import { today as todayDay } from 'src/app/shared/time';
+import { whatsAppUrl, openExternal } from 'src/app/shared/whatsapp';
 @Component({
   selector: 'app-child',
   templateUrl: './child.page.html',
@@ -17,6 +18,7 @@ import { today as todayDay } from 'src/app/shared/time';
 export class ChildPage implements OnInit {
   childs: any;
   userId;
+  clinicWhatsApp = '';
 
   constructor(
     public router: Router,
@@ -86,6 +88,7 @@ export class ChildPage implements OnInit {
     this.scheduleservice.getVaccinationById(c.Id).subscribe(
       (res: any) => {
         if (res && res.IsSuccess && res.ResponseData) {
+          this.setClinicWhatsApp(res.ResponseData);
           const doses = res.ResponseData.filter((d: any) => d.IsSkip != true);
           let given = 0;
           const pending: any[] = [];
@@ -127,8 +130,15 @@ export class ChildPage implements OnInit {
     return child.Id;
   }
 
+  // The children list carries no clinic; each child's schedule does.
+  private setClinicWhatsApp(doses: any[]) {
+    const child = doses.length ? doses[0].Child : null;
+    if (this.clinicWhatsApp || !child || !child.Clinic) { return; }
+    this.clinicWhatsApp = whatsAppUrl(child.Clinic.PhoneNumber, 'Hello, I would like to add another child to my account.');
+  }
+
   requestAddChild() {
-    this.toastService.create('Request sent to your clinic. They\'ll add your child shortly.');
+    openExternal(this.clinicWhatsApp);
   }
 
   private initials(name: string): string {

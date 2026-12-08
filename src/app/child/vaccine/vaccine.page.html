@@ -120,11 +120,11 @@
     </div>
 
     <!-- Help card -->
-    <div class="help-card">
+    <div class="help-card" *ngIf="clinicWhatsApp" (click)="askClinic()">
       <div class="help-icon"><ion-icon name="chatbubbles"></ion-icon></div>
       <div class="help-text">
         <div class="help-title">Questions about a dose?</div>
-        <div class="help-sub">Message {{ Child ? Child.Name : 'your child' }}'s doctor</div>
+        <div class="help-sub">WhatsApp the clinic</div>
       </div>
       <ion-icon name="chevron-forward" class="help-chev"></ion-icon>
     </div>
