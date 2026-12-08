@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
 
 import { today as todayDay, formatInstant, nowInstant } from 'src/app/shared/time';
+import { DOCTOR1_KEY, isVaccinationCentreApp } from 'src/app/shared/brand';
 interface ChildCard {
   Id: any;
   Name: string;
@@ -30,7 +31,7 @@ interface ChildCard {
 })
 export class FolderPage implements OnInit, OnDestroy {
   public folder: string;
-  public isDoctor1: boolean = true;
+  public isDoctor1: boolean = false;
   public greetingName = '';
   public greeting = 'Hello,';
   public children: ChildCard[] = [];
@@ -67,8 +68,8 @@ export class FolderPage implements OnInit, OnDestroy {
   }
 
   ionViewDidEnter() {
-    this.storage.get(environment.DOCTOR_Id).then(doctorId => {
-      this.isDoctor1 = doctorId == null || doctorId == 1;
+    this.storage.get(DOCTOR1_KEY).then(value => {
+      this.isDoctor1 = value === true && !isVaccinationCentreApp();
     });
 
     this.storage.get(environment.USER).then((user: any) => {
@@ -140,11 +141,15 @@ export class FolderPage implements OnInit, OnDestroy {
     const today = moment(todayDay(), 'YYYY-MM-DD').valueOf(); // calendar day: due today is not overdue
     let bestGroup: { childName: string; childId: any; date: number; vaccines: any[] } | null = null;
     let remaining = kids.length;
+    const doctor1Flags: boolean[] = []; // one per child that has a schedule
 
     kids.forEach((kid, idx) => {
       this.scheduleService.getVaccinationById(kid.Id).subscribe(
         (res: any) => {
           if (res && res.IsSuccess && res.ResponseData) {
+            const owner = res.ResponseData.length ? res.ResponseData[0].Child : null;
+            if (owner) { doctor1Flags.push(owner.IsHomeBookingDoctor === true); }
+
             const doses = res.ResponseData.filter((d: any) => d.IsSkip != true);
             let given = 0;
             let dueCount = 0;
@@ -189,10 +194,21 @@ export class FolderPage implements OnInit, OnDestroy {
         () => {},
         () => {
           remaining--;
-          if (remaining === 0) this.finalizeUpNext(bestGroup, today);
+          if (remaining === 0) {
+            this.finalizeUpNext(bestGroup, today);
+            this.setBrand(doctor1Flags);
+          }
         }
       );
     });
+  }
+
+  // Vaccine.pk only when every child on the account is Doctor 1's.
+  private setBrand(doctor1Flags: boolean[]) {
+    if (!doctor1Flags.length) { return; }
+    const doctor1 = doctor1Flags.every(f => f);
+    this.storage.set(DOCTOR1_KEY, doctor1);
+    this.isDoctor1 = doctor1 && !isVaccinationCentreApp();
   }
 
   private finalizeUpNext(bestGroup: any, today: number) {

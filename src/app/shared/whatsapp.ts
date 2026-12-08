@@ -1,5 +1,8 @@
+import { isVaccinationCentreApp } from './brand';
+
 // "WhatsApp the clinic" links. wa.me needs digits only in international form; clinic numbers are typed freehand.
 export function whatsAppUrl(phone: any, message: string): string {
+  if (isVaccinationCentreApp()) { return ''; }
   const first = String(phone || '').split(/[,\/;|]/)[0];
   let digits = first.replace(/\D/g, '');
   if (digits.indexOf('00') === 0) {

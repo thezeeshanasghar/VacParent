@@ -7,6 +7,7 @@ import { ToastService } from 'src/app/services/toast.service';
 import { Storage } from '@ionic/storage';
 //import { NativeStorage } from '@ionic-native/native-storage/ngx';
 import { environment } from 'src/environments/environment';
+import { DOCTOR1_KEY, isVaccinationCentreApp } from 'src/app/shared/brand';
 
 @Component({
   selector: 'app-login',
@@ -16,6 +17,7 @@ import { environment } from 'src/environments/environment';
 export class AboutusPage implements OnInit {
 
 
+  isDoctor1 = false;
   fg: FormGroup;
   obj:any;
   
@@ -29,6 +31,12 @@ export class AboutusPage implements OnInit {
 
   ngOnInit() {
       
+  }
+
+  ionViewWillEnter() {
+    this.nativeStorage.get(DOCTOR1_KEY).then(value => {
+      this.isDoctor1 = value === true && !isVaccinationCentreApp();
+    });
   }
 
 }

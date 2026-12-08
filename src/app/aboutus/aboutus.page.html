@@ -13,7 +13,8 @@
     <div class="about-logo-wrap">
       <ion-icon name="medkit" class="about-logo-icon" aria-hidden="true"></ion-icon>
     </div>
-    <h2 class="about-brand">Vaccine<span class="about-pk">.PK</span></h2>
+    <h2 class="about-brand" *ngIf="isDoctor1">Vaccine<span class="about-pk">.PK</span></h2>
+    <h2 class="about-brand" *ngIf="!isDoctor1">Vaccination Centre</h2>
     <p class="about-tagline">Protecting Pakistan's children, one dose at a time</p>
   </div>
 
