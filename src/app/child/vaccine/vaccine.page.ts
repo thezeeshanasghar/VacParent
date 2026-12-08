@@ -432,7 +432,7 @@ export class VaccinePage {
       this.toastService.create(this.noCertificateMessage);
       return;
     }
-    if (this.platform.is('desktop') || this.platform.is('mobileweb')) {
+    if (!this.inPhoneApp()) {
       this.downloadInBrowser();
     } else {
       this.download(this.childId);
@@ -474,6 +474,12 @@ export class VaccinePage {
 
   download(id: any) {
     this.saveFile(AuthSession.withToken(`${this.API_VACCINE}child/${id}/Download-PDF`), this.pdfFileName());
+  }
+
+  // Ionic 5 does not recognise Capacitor 8 and reports the phone app as a mobile browser, so look for
+  // our own Android bridge instead of asking the platform.
+  private inPhoneApp(): boolean {
+    return !!(window as any).VpkDownload;
   }
 
   // Phone app: the native VpkDownload bridge saves into Downloads. Old APKs without it open the browser instead.
@@ -743,7 +749,7 @@ export class VaccinePage {
     const sd = parseDay(scheduleDate);
     const url = `${this.API_VACCINE}child/${this.childId}/${sd}/invoice-file`;
 
-    if (this.platform.is('desktop') || this.platform.is('mobileweb')) {
+    if (!this.inPhoneApp()) {
       window.open(AuthSession.withToken(url));
     } else {
       this.saveFile(AuthSession.withToken(url), `Invoice-${sd}.pdf`);

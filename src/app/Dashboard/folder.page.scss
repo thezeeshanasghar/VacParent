@@ -52,6 +52,9 @@ ion-content { --background: var(--bg); }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* The longer name does not fit at 17px on a 360px-wide phone. */
+.brand-word--long { font-size: 14px; }
 .brand-dot { color: var(--brand-green); }
 
 .bell {
