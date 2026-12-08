@@ -11,7 +11,7 @@
 
   <div class="about-hero">
     <div class="about-logo-wrap">
-      <ion-icon name="medkit" class="about-logo-icon" aria-hidden="true"></ion-icon>
+      <img [src]="isDoctor1 ? 'assets/vaccine-pk-logo.png' : 'assets/vaccination-centre-logo.png'" class="about-logo-img" alt="logo" />
     </div>
     <h2 class="about-brand" *ngIf="isDoctor1">Vaccine<span class="about-pk">.PK</span></h2>
     <h2 class="about-brand" *ngIf="!isDoctor1">Vaccination Centre</h2>

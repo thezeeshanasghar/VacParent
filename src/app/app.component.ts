@@ -10,6 +10,7 @@ import { LoginService } from 'src/app/services/login.service';
 import { BookingService } from 'src/app/services/booking.service';
 import { AuthSession } from 'src/app/services/auth-session';
 import { PushService } from 'src/app/services/push.service';
+import { DOCTOR1_KEY, VPK_LOGO, VC_LOGO, isVaccinationCentreApp } from 'src/app/shared/brand';
 
 @Component({
   selector: 'app-root',
@@ -19,6 +20,7 @@ import { PushService } from 'src/app/services/push.service';
 export class AppComponent implements OnInit, OnDestroy {
   public selectedIndex = 0;
   public unreadCount = 0;
+  public menuLogo = VC_LOGO;
   public appPages = [
     {
       title: 'Dashboard',
@@ -67,7 +69,15 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
 
+  // Same rule as the Home header: Vaccine.pk only for Doctor 1's parents.
+  refreshMenuLogo() {
+    this.storage.get(DOCTOR1_KEY).then(value => {
+      this.menuLogo = value === true && !isVaccinationCentreApp() ? VPK_LOGO : VC_LOGO;
+    });
+  }
+
   ngOnInit() {
+    this.refreshMenuLogo();
     // const path = window.location.pathname.split('folder/')[1];
     // if (path !== undefined) {
     //   this.selectedIndex = this.appPages.findIndex(page => page.title.toLowerCase() === path.toLowerCase());

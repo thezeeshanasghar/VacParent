@@ -1,3 +1,4 @@
+import { appLogo } from 'src/app/shared/brand';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ValidatorFn, AbstractControl } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,6 +17,7 @@ import { PushService } from 'src/app/services/push.service';
   styleUrls: ['./login.page.scss'],
 })
 export class LoginPage implements OnInit {
+  logo = appLogo();
 
 
   fg: FormGroup;

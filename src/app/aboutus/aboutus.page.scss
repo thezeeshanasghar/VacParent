@@ -12,17 +12,14 @@ ion-content {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--primary-tint);
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 0.875rem;
 }
 
-.about-logo-icon {
-  font-size: 2.375rem;
-  color: var(--primary);
-}
+.about-logo-img { width: 66px; height: 66px; object-fit: contain; }
 
 .about-brand {
   font-size: 1.875rem;

@@ -35,15 +35,13 @@ ion-content {
   height: 90px;
   margin: 0 auto 1.125rem;
   border-radius: 50%;
-  background: var(--primary-tint);
+  background: #fff;
+  box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   justify-content: center;
 
-  ion-icon {
-    font-size: 2.625rem;
-    color: var(--primary);
-  }
+  img { width: 76px; height: 76px; object-fit: contain; }
 }
 
 .brand-sub {

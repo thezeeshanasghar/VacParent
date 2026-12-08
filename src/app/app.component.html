@@ -1,8 +1,9 @@
 <ion-app>
   <ion-split-pane contentId="main-content" when="lg">
-    <ion-menu contentId="main-content" type="overlay" *ngIf="loginservice.isAuthenticated()">
+    <ion-menu contentId="main-content" type="overlay" (ionWillOpen)="refreshMenuLogo()" *ngIf="loginservice.isAuthenticated()">
       <ion-content>
         <ion-list id="inbox-list">
+          <img [src]="menuLogo" class="menu-logo" alt="logo" />
           <ion-list-header>Navigation</ion-list-header>
           <ion-note>Parent Portal</ion-note>
           <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">

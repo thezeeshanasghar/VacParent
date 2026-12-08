@@ -1,3 +1,4 @@
+import { appLogo } from 'src/app/shared/brand';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,6 +18,7 @@ import { today as todayDay } from 'src/app/shared/time';
   styleUrls: ['./forgotpassword.page.scss'],
 })
 export class ForgotPasswordPage implements OnInit {
+  logo = appLogo();
 
 
   fg: FormGroup;

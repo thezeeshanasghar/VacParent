@@ -28,19 +28,6 @@ ion-content { --background: var(--bg); }
   min-width: 0;
 }
 
-.brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-primary);
-
-  ion-icon { color: #fff; font-size: 19px; }
-}
-
 .brand-logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: contain; }
 
 .brand-word {
