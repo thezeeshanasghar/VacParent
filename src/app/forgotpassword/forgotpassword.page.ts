@@ -32,6 +32,8 @@ export class ForgotPasswordPage implements OnInit {
   childName: string;
   fatherName: string;
   email: string;
+  countryCode = '92';
+  mobileNumber: string;
 
   isLoading: boolean = false;
   todayStr = todayDay();
@@ -351,11 +353,21 @@ export class ForgotPasswordPage implements OnInit {
     if (this.isLoading) return;
     const formattedDate = moment(this.birthday1).format('DD-MM-YYYY');
 
+    // The server needs the sign-in mobile number and the email on file too (owner, 2026-12-24).
+    const mobile = String(this.mobileNumber || '').replace(/\D/g, '');
+    const email = String(this.email || '').trim();
+    if (!mobile || !email || !this.childName || !this.fatherName || !this.dobSelected) {
+        this.toastService.create('Please fill in every field.', 'danger');
+        return;
+    }
+
     const data = {
+        CountryCode: String(this.countryCode || '92').replace(/\D/g, ''),
+        MobileNumber: mobile,
         Name: this.childName,
         FatherName: this.fatherName,
         DOB: formattedDate,
-        Email: this.email
+        Email: email
     };
 
     this.isLoading = true;
@@ -363,19 +375,16 @@ export class ForgotPasswordPage implements OnInit {
 
     try {
         const res = await this.loginservice.sendPassword2(data).toPromise();
+        // ResponseData is only true/false here; the parent is not signed in, so go back to sign-in.
         if (res.IsSuccess) {
-            const ChildId = res.ResponseData.Id;
-            this.toastService.create("Successfully sent");
-            if (res.ResponseData.Type === "special") {
-                this.router.navigate([`/child/vaccine/${ChildId}`]);
-            } else {
-                this.router.navigate(["/child"]);
-            }
+            this.toastService.create(res.Message || 'Your password has been sent to your email address.');
+            this.router.navigate(['/login']);
         } else {
             this.toastService.create(res.Message, "danger");
         }
     } catch (err) {
-        this.toastService.create('Error: ' + err.message, 'danger');
+        // BaseService.handleError hands back the message itself, not an Error.
+        this.toastService.create(typeof err === 'string' ? err : 'Could not send. Please try again.', 'danger');
     } finally {
         this.isLoading = false;
     }
