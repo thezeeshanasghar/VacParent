@@ -1,16 +1,21 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "vaccine.pk.app",
       "sha256_cert_fingerprints": [
+        "47:CE:FF:86:9E:94:C7:EE:D3:90:78:B6:FE:71:7B:77:CC:A1:C5:BE:0B:ED:CC:3D:FC:38:83:68:F1:E0:6F:17",
         "B5:56:BC:66:70:25:74:60:2D:D1:95:18:10:6C:A7:62:DE:35:47:BE:34:B8:8C:FA:10:05:69:F6:96:7E:3E:59"
       ]
     }
   },
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.vaccinationcentre.app",
